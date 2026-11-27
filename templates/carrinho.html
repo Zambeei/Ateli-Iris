@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Carrinho | Ateliê Íris</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #D6CCC2;
+            color: #22223b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 28px;
+            background: #fffaf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(34, 34, 59, 0.14);
+        }
+
+        h1 {
+            color: #4b3b35;
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+        }
+
+        .mensagem {
+            padding: 12px;
+            margin: 12px 0;
+            background: #eee6df;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #d6ccc2;
+            text-align: center;
+        }
+
+        th {
+            background: #22223b;
+            color: white;
+        }
+
+        .acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn, .link {
+            display: inline-block;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #4b3b35;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-remover {
+            background: #8b3a3a;
+        }
+
+        .btn-limpar {
+            background: #22223b;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            main {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>Meu carrinho</h1>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% if mensagens %}
+            {% for mensagem in mensagens %}
+                <div class="mensagem">
+                    {{ mensagem }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if itens %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vestido</th>
+                    <th>Preço unitário</th>
+                    <th>Quantidade</th>
+                    <th>Subtotal</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in itens %}
+
+                <tr>
+                    <td>{{ item.produto }}</td>
+
+                    <td>
+                        R$ {{ "%.2f"|format(item.preco|float) }}
+                    </td>
+
+                    <td>{{ item.quantidade }}</td>
+
+                    <td>
+                        R$ {{ "%.2f"|format((item.preco * item.quantidade)|float) }}
+                    </td>
+
+                    <td>
+                        <form
+                            action="{{ url_for('remover_carrinho', item_id=item.id) }}"
+                            method="POST"
+                        >
+                            <button
+                                class="btn btn-remover"
+                                type="submit"
+                            >
+                                Remover
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <p class="total">
+            Total: R$ {{ "%.2f"|format(total|float) }}
+        </p>
+
+        <div class="acoes">
+
+            <a class="link" href="{{ url_for('home') }}">
+                Continuar comprando
+            </a>
+
+            <form
+                action="{{ url_for('limpar_carrinho') }}"
+                method="POST"
+            >
+                <button class="btn btn-limpar" type="submit">
+                    Limpar carrinho
+                </button>
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <p>Seu carrinho está vazio.</p>
+
+        <a href="javascript:history.back()">Voltar</a>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

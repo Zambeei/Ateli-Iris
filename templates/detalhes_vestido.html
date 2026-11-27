@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ vestido.modelo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="detalhes-container">
+
+    <div class="imagem-vestido">
+        <img src="{{ url_for('static', filename='') }}"
+             alt="{{ vestido.modelo }}">
+    </div>
+
+    <div class="informacoes-vestido">
+
+        <h1>{{ vestido.modelo }}</h1>
+
+        <h2>R$ {{ "%.2f"|format(vestido.valor) }}</h2>
+
+        <p class="descricao">
+            Conheça este lindo modelo do Ateliê Íris.
+            Um vestido elegante, feito para deixar
+            seus momentos especiais ainda mais bonitos.
+        </p>
+
+        <form action="{{ url_for('adicionar_carrinho') }}" method="POST">
+
+            <input type="hidden" name="produto_id"
+                   value="{{ vestido.produto_id }}">
+
+            <h4>Selecione o Tamanho</h4>
+
+            <div class="opcoes-tamanho">
+
+                <label>
+                    <input type="radio" name="tamanho" value="P" required>
+                    <span>P</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="tamanho" value="M">
+                    <span>M</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="tamanho" value="G">
+                    <span>G</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="tamanho" value="GG">
+                    <span>GG</span>
+                </label>
+
+            </div>
+
+            <button type="submit" class="botao-carrinho">
+                Adicionar ao carrinho
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
